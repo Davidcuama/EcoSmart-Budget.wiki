@@ -4,9 +4,10 @@
 
 | Name           | GitHub           | Role (Sprint 1) |
 |----------------|------------------|-----------------|
-| David Cuadros  | @davidcuama| Product Owner / Lead Developer |
-| Pablo Vallejo| | @paolavallejo | Developer |
-| Miguel Mercado | @MiguelMercado| Developer |
+| David Cuadros  | @davidcuama     | Product Owner / Lead Developer |
+| Pablo Vallejo  | @paolavallejo   | Developer |
+| Miguel Mercado | @MiguelMercado  | Developer |
+
 ---
 
 ## 2 Product Vision Board
