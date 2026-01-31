@@ -1,14 +1,12 @@
-# Activities
 
----
 
 ## 1 Working Team
 
-| Name           | GitHub          | Role (Sprint 1) |
+| Name           | GitHub           | Role (Sprint 1) |
 |----------------|------------------|-----------------|
-| David Cuadros  | @davidcuadros    | Product Owner / Lead Developer |
-| Pablo Cabrejos | @pablocabrejos  | Developer |
-
+| David Cuadros  | @davidcuama| Product Owner / Lead Developer |
+| Pablo Vallejo| | @paolavallejo| Developer |
+| Miguel Mercado | @MiguelMercado| Developer |
 ---
 
 ## 2 Product Vision Board
