@@ -9,7 +9,7 @@
 
 ---
 
-## Weekly 2 – 31 Jan 2026
+# Weekly 2 – 31 Jan 2026
 
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
