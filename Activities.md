@@ -5,7 +5,7 @@
 | Name           | GitHub           | Role (Sprint 1) |
 |----------------|------------------|-----------------|
 | David Cuadros  | @davidcuama     | Product Owner / Lead Developer |
-| Pablo Vallejo  | @paolavallejo   | Developer |
+| Victor Infante | @Vinfante06     | Developer |
 | Miguel Mercado | @MiguelMercado  | Developer |
 
 ---
