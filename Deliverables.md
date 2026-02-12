@@ -58,30 +58,38 @@ The system is subject to the following limitations:
 
 ## 2. Specific Requirements
 
-### 2.1 Functional Requirements
+## 2.1 Functional Requirements
 
 | ID | Requirement |
 |----|------------|
-| FR01 | The system shall allow users to register, log in, and log out securely. |
-| FR02 | The system shall allow users to register one or more income sources. |
-| FR03 | The system shall allow users to register expenses with category, date, and amount. |
-| FR04 | The system shall allow users to create monthly budgets per category. |
-| FR05 | The system shall display a complete transaction history. |
-| FR06 | The system shall display charts showing expense distribution by category. |
-| FR07 | The system shall allow users to create and manage custom categories. |
-| FR08 | The system shall validate that all financial amounts are positive numbers. |
-| FR09 | The system shall update the remaining budget in real time after each expense. |
-| FR10 | The system shall display a monthly financial dashboard. |
-| FR11 | The system shall notify users when a budget limit is close to being exceeded. |
-| FR12 | The system shall suggest a recommended budget distribution. |
-| FR13 | The system shall allow users to define savings goals. |
-| FR14 | The system shall analyze spending habits over time. |
-| FR15 | The system shall compare budgeted versus actual spending. |
-| FR16 | The system shall allow advanced filtering of transactions. |
-| FR17 | The system shall display key financial statistics. |
-| FR18 | The system shall allow multi-month budget tracking. |
-| FR19 | The system could provide AI-based financial recommendations. |
-| FR20 | The system could generate automated monthly financial reports. |
+| FR1 | The system must register new users securely. |
+| FR2 | The system must authenticate registered users. |
+| FR3 | The system shall record income entries with amount and date. |
+| FR4 | The system shall record expense entries with category, date, and amount. |
+| FR5 | The system must create monthly budgets per category. |
+| FR6 | The system shall retrieve and display transaction history. |
+| FR7 | The system shall generate basic charts showing income and expense distribution. |
+| FR8 | The system must manage custom expense categories. |
+| FR9 | The system must validate that all financial inputs are positive and complete. |
+| FR10 | The system shall calculate the remaining budget in real time after each expense. |
+| FR11 | The system should display a financial dashboard summarizing monthly activity. |
+| FR12 | The system should trigger alerts when a budget threshold is reached. |
+| FR13 | The system should recommend a percentage-based budget distribution. |
+| FR14 | The system shall compare planned budget versus actual spending. |
+| FR15 | The system should allow users to define savings goals. |
+| FR16 | The system shall track savings goal progress over time. |
+| FR17 | The system should analyze spending patterns across periods. |
+| FR18 | The system shall filter transactions by date, category, or amount. |
+| FR19 | The system should allow configuration of custom alert thresholds. |
+| FR20 | The system will calculate key financial statistics such as totals and averages. |
+| FR21 | The system can support multi-month budget tracking. |
+| FR22 | The system can generate advanced monthly analytics views. |
+| FR23 | The system could generate automated monthly financial reports. |
+| FR24 | The system can export reports in PDF format. |
+| FR25 | The system can export reports in Excel format. |
+| FR26 | The system could detect anomalous or unusual expenses. |
+| FR27 | The system could generate AI-based personalized financial recommendations. |
+| FR28 | The system can notify users about detected anomalies. |
 
 ---
 
@@ -89,11 +97,11 @@ The system is subject to the following limitations:
 
 | ID | Requirement |
 |----|------------|
-| UR01 | The system shall allow new users to complete onboarding in less than 5 minutes. |
-| UR02 | The system shall provide real-time validation feedback on forms. |
-| UR03 | The system shall be responsive across desktop and mobile devices. |
-| UR04 | The system shall display clear error messages for invalid inputs. |
-| UR05 | The system shall follow accessible design principles (WCAG 2.1 AA). |
+| UR1 | The system shall allow new users to complete onboarding in less than 5 minutes. |
+| UR2 | The system shall provide real-time validation feedback on forms. |
+| UR3 | The system shall be responsive across desktop and mobile devices. |
+| UR4 | The system shall display clear and informative error messages. |
+| UR5 | The system shall follow accessible design principles (WCAG 2.1 AA). |
 
 ---
 
@@ -101,11 +109,11 @@ The system is subject to the following limitations:
 
 | ID | Requirement |
 |----|------------|
-| DR01 | The system shall store user account information securely. |
-| DR02 | The system shall store income, expense, and budget data. |
-| DR03 | The system shall maintain relationships between users and financial records. |
-| DR04 | The system shall ensure referential integrity between entities. |
-| DR05 | The system shall retain financial data for long-term historical analysis. |
+| DR1 | The system shall store user account information securely. |
+| DR2 | The system shall store income, expense, category, and budget data. |
+| DR3 | The system shall maintain relationships between users and their financial records. |
+| DR4 | The system shall enforce referential integrity between entities. |
+| DR5 | The system shall retain financial data for long-term historical analysis. |
 
 ---
 
@@ -113,10 +121,12 @@ The system is subject to the following limitations:
 
 | ID | Constraint |
 |----|------------|
-| CR01 | The system shall be implemented as a web application. |
-| CR02 | The system shall use HTTPS for all communications. |
-| CR03 | The system shall comply with data privacy regulations. |
-| CR04 | The system shall not integrate with external banking APIs. |
+| CR1 | The system shall be implemented as a web application. |
+| CR2 | The system shall use HTTPS for all communications. |
+| CR3 | The system shall comply with applicable data privacy regulations. |
+| CR4 | The system shall not integrate with external banking APIs. |
+
+---
 
 ---
 
