@@ -18,7 +18,7 @@
 |--------|----------------------------|------------------------|----------------------|
 | David  | vision project | None | Setting up the github|
 | Victor  | help to define requirements prioritization and specifications | make clear for certain errors defining the requirements | if it´s needed fix general errors |
-| Miguel  | None | None | General adjusments |
+| Miguel  | Vision Project | None | General adjusments |
 
 ---
 
@@ -26,4 +26,4 @@
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|----------------------------|------------------------|----------------------|
 | Victor  | comprehension of knowledge and information of a framework and apply it to the project | adapt or remember the usage of the framework| get a proper understanding of the framework to develop the 'must' requirements|
-| Miguel  | None | None | None |
+| Miguel  | Recognition of project requirements | None | sprint planning |
