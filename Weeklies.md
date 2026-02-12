@@ -4,6 +4,7 @@
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|----------------------------|------------------------|----------------------|
 | David  | Defined team roles and responsibilities | None | None |
+| Victor | Defined team roles and responsibilities | None | None |
 
 
 
@@ -15,7 +16,7 @@
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|----------------------------|------------------------|----------------------|
 | David  | vision project | None | Setting up the github|
-
+| Victor  | help to define requirements prioritization and specifications | make clear for certain errors defining the requirements | if it´s needed fix general errors |
 ---
 
 # Weekly 3 - 7 Feb 2026
