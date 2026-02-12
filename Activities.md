@@ -26,28 +26,35 @@
 
 | ID | Functionality / Characteristic | Priority |
 |----|--------------------------------|----------|
-| FR1 | User authentication (sign up, login, logout) | Must |
-| FR2 | Register income sources | Must |
-| FR3 | Register expenses by category | Must |
-| FR4 | Create monthly budgets | Must |
-| FR5 | View transaction history | Must |
-| FR6 | Display basic financial charts | Must |
-| FR7 | Manage custom categories | Must |
-| FR8 | Validate financial inputs | Must |
-| FR9 | Real-time budget update | Must |
-| FR10 | Monthly financial dashboard | Must |
-| FR11 | Budget limit alerts | Should |
-| FR12 | Recommended budget distribution | Should |
-| FR13 | Savings goal definition | Should |
-| FR14 | Spending habits analysis | Should |
-| FR15 | Budget vs actual comparison | Should |
-| FR16 | Advanced transaction filters | Should |
-| FR17 | Key financial statistics | Should |
-| FR18 | Multi-month budget tracking | Should |
-| FR19 | AI-based financial recommendations | Could |
-| FR20 | Automated monthly reports | Could |
-| FR21 | Extra expense detection | Could |
-| FR22 | Export reports (PDF / Excel) | Could |
+| FR1 | Register user | Must |
+| FR2 | Authenticate user | Must |
+| FR3 | Record income | Must |
+| FR4 | Record expense | Must |
+| FR5 | Create budget | Must |
+| FR6 | Retrieve transactions | Must |
+| FR7 | Generate basic charts | Must |
+| FR8 | Manage categories | Must |
+| FR9 | Validate financial data | Must |
+| FR10 | Calculate remaining budget | Must |
+| FR11 | Display dashboard | Should |
+| FR12 | Trigger budget alerts | Should |
+| FR13 | Recommend budget distribution | Should |
+| FR14 | Compare budget performance | Should |
+| FR15 | Define savings goal | Should |
+| FR16 | Track savings progress | Should |
+| FR17 | Analyze spending habits | Should |
+| FR18 | Filter transactions | Should |
+| FR19 | Configure alerts | Should |
+| FR20 | Calculate financial statistics | Should |
+| FR21 | Support multi-month budgets | Could |
+| FR22 | Generate advanced dashboard | Could |
+| FR23 | Generate monthly report | Could |
+| FR24 | Export PDF report | Could |
+| FR25 | Export Excel report | Could |
+| FR26 | Detect anomalies | Could |
+| FR27 | Generate AI recommendations | Could |
+| FR28 | Notify anomalies | Could |
+
 
 ---
 
@@ -55,27 +62,34 @@
 
 | ID | Requirement | Priority |
 |----|------------|----------|
-| FR1 | The system shall allow users to register, log in, and log out securely. | Must |
-| FR2 | The system shall allow users to register one or more income sources. | Must |
-| FR3 | The system shall allow users to register expenses with category, date, and amount. | Must |
-| FR4 | The system shall allow users to create monthly budgets per category. | Must |
-| FR5 | The system shall display a complete transaction history. | Must |
-| FR6 | The system shall display basic charts showing expense distribution. | Must |
-| FR7 | The system shall allow users to create and manage custom categories. | Must |
-| FR8 | The system shall validate that all financial amounts are positive numbers. | Must |
-| FR9 | The system shall update the remaining budget in real time after each expense. | Must |
-| FR10 | The system shall display a monthly dashboard summarizing finances. | Must |
-| FR11 | The system should notify users when a budget limit is close or exceeded. | Should |
-| FR12 | The system should suggest a recommended budget distribution. | Should |
-| FR13 | The system should allow users to define savings goals. | Should |
-| FR14 | The system should analyze spending habits over time. | Should |
-| FR15 | The system should compare budgeted versus actual spending. | Should |
-| FR16 | The system should allow advanced filtering of transactions. | Should |
-| FR17 | The system should display key financial statistics. | Should |
-| FR18 | The system should allow users to track budgets across multiple months. | Should |
-| FR19 | The system could provide AI-based personalized financial recommendations. | Could |
-| FR20 | The system could generate automated monthly financial reports. | Could |
-| FR21 | The system could detect unusual or extra expenses. | Could |
-| FR22 | The system could allow exporting reports in PDF or Excel format. | Could |
+| FR1 | The system must register new users. | Must |
+| FR2 | The system must authenticate registered users. | Must |
+| FR3 | The system shall record income entries. | Must |
+| FR4 | The system shall record expense entries. | Must |
+| FR5 | The system must create monthly budgets per category. | Must |
+| FR6 | The system shall retrieve transaction history. | Must |
+| FR7 | The system will generate basic income and expense charts. | Must |
+| FR8 | The system must manage custom categories. | Must |
+| FR9 | The system must validate financial inputs. | Must |
+| FR10 | The system shall calculate remaining budget in real time. | Must |
+| FR11 | The system should display a financial dashboard. | Should |
+| FR12 | The system should trigger alerts when budget limits are reached. | Should |
+| FR13 | The system should recommend percentage-based budget allocation. | Should |
+| FR14 | The system shall compare planned and actual spending. | Should |
+| FR15 | The system should define savings goals. | Should |
+| FR16 | The system shall track savings progress. | Should |
+| FR17 | The system should analyze spending patterns. | Should |
+| FR18 | The system shall filter transactions by defined criteria. | Should |
+| FR19 | The system should configure custom alert thresholds. | Should |
+| FR20 | The system will calculate key financial indicators. | Should |
+| FR21 | The system can support multi-month budget tracking. | Could |
+| FR22 | The system can generate advanced monthly analytics. | Could |
+| FR23 | The system could generate automated monthly reports. | Could |
+| FR24 | The system can export reports in PDF format. | Could |
+| FR25 | The system can export reports in Excel format. | Could |
+| FR26 | The system could detect anomalous expenses. | Could |
+| FR27 | The system could generate AI-based financial recommendations. | Could |
+| FR28 | The system can notify users about unusual expenses. | Could |
+
 
 ---
