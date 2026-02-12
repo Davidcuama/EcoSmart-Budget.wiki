@@ -21,4 +21,4 @@
 # Weekly 3 - 7 Feb 2026
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|----------------------------|------------------------|----------------------|
-| David  | comprehension of knowledge and information of a framework and apply it to the project | adapt or remember the usage of the framework| get a proper understanding of the framework to make the 'must' requirements|
+| Victor  | comprehension of knowledge and information of a framework and apply it to the project | adapt or remember the usage of the framework| get a proper understanding of the framework to make the 'must' requirements|
