@@ -24,70 +24,70 @@
 
 ## 3 Requirements Prioritization (MoSCoW)
 
-| ID  | Functionality / Characteristic | Priority |
-|-----|--------------------------------|----------|
+| ID | Functionality / Characteristic | Priority |
+|----|--------------------------------|----------|
 | FR1 | Register user | Must |
 | FR2 | Authenticate user | Must |
 | FR3 | Record income | Must |
 | FR4 | Record expense | Must |
-| FR5 | Create monthly budget | Must |
-| FR6 | Retrieve transaction history | Must |
-| FR7 | Generate basic financial charts | Must |
-| FR8 | Manage custom categories | Must |
-| FR9 | Validate financial inputs | Must |
+| FR5 | Create budget | Must |
+| FR6 | Retrieve transactions | Must |
+| FR7 | Generate basic charts | Must |
+| FR8 | Manage categories | Must |
+| FR9 | Validate financial data | Must |
 | FR10 | Calculate remaining budget | Must |
-| FR11 | Display financial dashboard | Should |
+| FR11 | Display dashboard | Should |
 | FR12 | Trigger budget alerts | Should |
 | FR13 | Recommend budget distribution | Should |
-| FR14 | Compare planned vs actual spending | Should |
-| FR15 | Define savings goals | Should |
-| FR16 | Filter transactions | Should |
-| FR17 | Support multi-month tracking | Could |
-| FR18 | Generate financial reports | Could |
-| UR1 | Fast onboarding (<5 minutes) | Must |
-| UR2 | Real-time form validation feedback | Must |
-| UR3 | Responsive design (desktop/mobile) | Must |
-| UR4 | Clear error messages | Should |
-| UR5 | Accessible and easy-to-read interfaces | Should |
-| DR1 | Secure user data storage | Must |
-| DR2 | Maintain data relationships | Must |
-| DR3 | Enforce referential integrity | Must |
-| CR1 | Web-based implementation | Must |
-| CR2 | HTTPS secure communication | Must |
+| FR14 | Compare budget performance | Should |
+| FR15 | Define savings goal | Should |
+| FR16 | Track savings progress | Should |
+| FR17 | Analyze spending habits | Should |
+| FR18 | Filter transactions | Should |
+| FR19 | Configure alerts | Should |
+| FR20 | Calculate financial statistics | Should |
+| FR21 | Support multi-month budgets | Could |
+| FR22 | Generate advanced dashboard | Could |
+| FR23 | Generate monthly report | Could |
+| FR24 | Export PDF report | Could |
+| FR25 | Export Excel report | Could |
+| FR26 | Detect anomalies | Could |
+| FR27 | Generate AI recommendations | Could |
+| FR28 | Notify anomalies | Could |
+
 ---
 
-## 4 Requirements Specification
+## 4 Requirements Specification (Using template)
 
-| ID  | Requirement | Priority |
-|-----|------------|----------|
-| FR1 | The system must register new users securely. | Must |
+| ID | Requirement | Priority |
+|----|------------|----------|
+| FR1 | The system must register new users. | Must |
 | FR2 | The system must authenticate registered users. | Must |
-| FR3 | The system shall record income entries with amount and date. | Must |
-| FR4 | The system shall record expense entries with category, amount, and date. | Must |
+| FR3 | The system shall record income entries. | Must |
+| FR4 | The system shall record expense entries. | Must |
 | FR5 | The system must create monthly budgets per category. | Must |
-| FR6 | The system shall retrieve and display transaction history. | Must |
-| FR7 | The system shall generate basic charts showing income and expense distribution. | Must |
-| FR8 | The system must manage custom expense categories. | Must |
-| FR9 | The system must validate that financial inputs are complete and positive. | Must |
-| FR10 | The system shall calculate and update the remaining budget in real time. | Must |
-| FR11 | The system should display a dashboard summarizing monthly financial activity. | Should |
-| FR12 | The system should notify users when a budget limit is reached or exceeded. | Should |
-| FR13 | The system should recommend a percentage-based income distribution. | Should |
-| FR14 | The system shall compare planned budget versus actual spending. | Should |
-| FR15 | The system should allow users to define savings goals with a target amount. | Should |
-| FR16 | The system shall allow filtering transactions by date, category, or amount. | Should |
-| FR17 | The system can support tracking budgets across multiple months. | Could |
-| FR18 | The system could generate periodic financial reports. | Could |
-| UR1 | The system shall allow new users to complete onboarding in less than 5 minutes. | Must |
-| UR2 | The system shall provide real-time validation feedback on forms. | Must |
-| UR3 | The system shall be responsive across desktop and mobile devices. | Must |
-| UR4 | The system shall display clear and informative error messages. | Should |
-| UR5 | The system shall provide accessible and easy-to-read interfaces. | Should |
-| DR1 | The system shall store user account information securely. | Must |
-| DR2 | The system shall maintain relationships between users and financial records. | Must |
-| DR3 | The system shall enforce referential integrity between database entities. | Must |
-| CR1 | The system shall be implemented as a web-based application. | Must |
-| CR2 | The system shall use HTTPS protocol for all communications. | Must |
-
+| FR6 | The system shall retrieve transaction history. | Must |
+| FR7 | The system will generate basic income and expense charts. | Must |
+| FR8 | The system must manage custom categories. | Must |
+| FR9 | The system must validate financial inputs. | Must |
+| FR10 | The system shall calculate remaining budget in real time. | Must |
+| FR11 | The system should display a financial dashboard. | Should |
+| FR12 | The system should trigger alerts when budget limits are reached. | Should |
+| FR13 | The system should recommend percentage-based budget allocation. | Should |
+| FR14 | The system shall compare planned and actual spending. | Should |
+| FR15 | The system should define savings goals. | Should |
+| FR16 | The system shall track savings progress. | Should |
+| FR17 | The system should analyze spending patterns. | Should |
+| FR18 | The system shall filter transactions by defined criteria. | Should |
+| FR19 | The system should configure custom alert thresholds. | Should |
+| FR20 | The system will calculate key financial indicators. | Should |
+| FR21 | The system can support multi-month budget tracking. | Could |
+| FR22 | The system can generate advanced monthly analytics. | Could |
+| FR23 | The system could generate automated monthly reports. | Could |
+| FR24 | The system can export reports in PDF format. | Could |
+| FR25 | The system can export reports in Excel format. | Could |
+| FR26 | The system could detect anomalous expenses. | Could |
+| FR27 | The system could generate AI-based financial recommendations. | Could |
+| FR28 | The system can notify users about unusual expenses. | Could |
 
 ---
