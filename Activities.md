@@ -48,13 +48,13 @@
 | UR2 | Real-time form validation feedback | Must |
 | UR3 | Responsive design (desktop/mobile) | Must |
 | UR4 | Clear error messages | Should |
-| UR5 | WCAG 2.1 AA accessibility compliance | Should |
+| UR5 | Accessible and easy-to-read interfaces | Should |
 | DR1 | Secure user data storage | Must |
 | DR2 | Maintain data relationships | Must |
 | DR3 | Enforce referential integrity | Must |
 | CR1 | Web-based implementation | Must |
 | CR2 | HTTPS secure communication | Must |
-
+---
 
 ## 4 Requirements Specification
 
@@ -82,13 +82,12 @@
 | UR2 | The system shall provide real-time validation feedback on forms. | Must |
 | UR3 | The system shall be responsive across desktop and mobile devices. | Must |
 | UR4 | The system shall display clear and informative error messages. | Should |
-| UR5 | The system shall comply with WCAG 2.1 AA accessibility standards. | Should |
+| UR5 | The system shall provide accessible and easy-to-read interfaces. | Should |
 | DR1 | The system shall store user account information securely. | Must |
 | DR2 | The system shall maintain relationships between users and financial records. | Must |
 | DR3 | The system shall enforce referential integrity between database entities. | Must |
 | CR1 | The system shall be implemented as a web-based application. | Must |
 | CR2 | The system shall use HTTPS protocol for all communications. | Must |
-
 
 
 ---
