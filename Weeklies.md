@@ -25,6 +25,7 @@
 # Weekly 3 - 7 Feb 2026
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|----------------------------|------------------------|----------------------|
+| David  | GitHub Wiki Setup | None | Sprint planning and backlog definition |
 | Victor  | comprehension of knowledge and information of a framework and apply it to the project | adapt or remember the usage of the framework| get a proper understanding of the framework to develop the 'must' requirements|
 | Miguel  | Recognition of project requirements | None | sprint planning |
 
@@ -32,4 +33,5 @@
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|----------------------------|------------------------|----------------------|
+| David  | Defined Sprint 1 tasks and technical documentation | Coordination with team for environment setup | Start development of 'must' functionalities |
 | Victor | finishing the definition of the sprint #1, the must requirements mainly| fix the backlog descriptions and labeling the fuctionalities|divide and begin the development of the must functionalities |
