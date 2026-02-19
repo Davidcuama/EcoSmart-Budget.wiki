@@ -133,7 +133,7 @@ The system is subject to the following limitations:
 ## 3. Video
 
 **Video link:**  
-[Add YouTube or Vimeo link here]
+[https://youtu.be/Sr-VBnZm9rE]
 
 **Video content includes:**
 - Project name
