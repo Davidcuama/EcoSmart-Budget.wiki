@@ -35,7 +35,6 @@
 |--------|----------------------------|------------------------|----------------------|
 | David  | Defined Sprint 1 tasks and technical documentation | Coordination with team for environment setup | Start development of 'must' functionalities |
 | Victor | finishing the definition of the sprint #1, the must requirements mainly| fix the backlog descriptions and labeling the fuctionalities|divide and begin the development of the must functionalities |
-|
 | Miguel| Define the assigned fuctionalities | comunication with the team | development of the assigned functionalities
 
 ---
