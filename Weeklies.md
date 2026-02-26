@@ -35,3 +35,10 @@
 |--------|----------------------------|------------------------|----------------------|
 | David  | Defined Sprint 1 tasks and technical documentation | Coordination with team for environment setup | Start development of 'must' functionalities |
 | Victor | finishing the definition of the sprint #1, the must requirements mainly| fix the backlog descriptions and labeling the fuctionalities|divide and begin the development of the must functionalities |
+
+# Weekly 5 –  21 Feb 2026
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|----------------------------|------------------------|----------------------|
+| David  | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2 |
+| Victor | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2  | Miguel | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
