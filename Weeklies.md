@@ -48,5 +48,5 @@
 | Victor | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
 |
 | Miguel | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
-
+|
 ---
