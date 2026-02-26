@@ -44,9 +44,7 @@
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|----------------------------|------------------------|----------------------|
-| David  | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2 |
+| David  | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2 
 | Victor | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
-|
 | Miguel | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
-|
 ---
