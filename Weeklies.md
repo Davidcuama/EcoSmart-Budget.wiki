@@ -47,3 +47,12 @@
 | Victor | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
 | Miguel | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
 ---
+
+# Weekly 6 –  28 Feb 2026
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|----------------------------|------------------------|----------------------|
+| Victor| Planning and divide the requirements for the sprint #2| comunications into the team to separate responsanilities | fix the sprint #1 sugestions and start the 2nd sprint planning 
+| David | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
+| Miguel | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
+---
