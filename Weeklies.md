@@ -56,3 +56,22 @@
 | David | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
 | Miguel | Planning fixes for the Sprint #1 | Divide and organize the work plan| Start and sorting out the requirements for the planning of the Sprint #2
 ---
+# Weekly 7 – 7 Mar 2026
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|----------------------------|------------------------|----------------------|
+| Victor | Started development of FR15 (savings goal model and form) and FR12 (budget alert logic) | Flask-Login session issue when redirecting after goal creation | Finish FR15 and FR16 savings progress view |
+| David  | Started FR18 transaction filter by date | None | Add category and amount range filters to FR18 |
+| Miguel | Implemented FR14 budget vs. actual chart structure | Chart.js grouped bar chart configuration took longer than expected | Connect chart to live database data and add month selector |
+
+---
+
+# Weekly 8 – 12 Mar 2026
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|----------------------------|------------------------|----------------------|
+| Victor | Completed FR15 savings goal form, FR16 progress tracking view, and FR12 alert trigger logic | None | Finish FR13 budget recommendation panel and prepare Sprint 2 retrospective |
+| David  | Completed FR18 transaction filter with date, category, and amount range | None | Support FR13 panel UI and finalize deliverable documentation |
+| Miguel | Connected FR14 chart to live data with month selector working | SQLAlchemy query needed optimization for date range grouping | Polish FR14 UI and assist with deliverable 2 preparation |
+
+---
