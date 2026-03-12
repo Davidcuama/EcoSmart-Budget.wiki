@@ -60,9 +60,9 @@
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|----------------------------|------------------------|----------------------|
-| Victor | Started development of FR15 (savings goal model and form) and FR12 (budget alert logic) | Flask-Login session issue when redirecting after goal creation | Finish FR15 and FR16 savings progress view |
-| David  | Started FR18 transaction filter by date | None | Add category and amount range filters to FR18 |
-| Miguel | Implemented FR14 budget vs. actual chart structure | Chart.js grouped bar chart configuration took longer than expected | Connect chart to live database data and add month selector |
+| Victor | Sprint 2 planning, started FR15 savings goal model and form | None | Continue FR15 and start FR16 savings progress tracking |
+| David  | Started FR11 dashboard implementation and FR18 filter by date | None | Finish FR18 transaction filter and continue FR11 dashboard |
+| Miguel | Started FR20 financial statistics calculation logic | None | Finish FR20 and support FR11 dashboard data aggregation |
 
 ---
 
@@ -70,8 +70,8 @@
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|----------------------------|------------------------|----------------------|
-| Victor | Completed FR15 savings goal form, FR16 progress tracking view, and FR12 alert trigger logic | None | Finish FR13 budget recommendation panel and prepare Sprint 2 retrospective |
-| David  | Completed FR18 transaction filter with date, category, and amount range | None | Support FR13 panel UI and finalize deliverable documentation |
-| Miguel | Connected FR14 chart to live data with month selector working | SQLAlchemy query needed optimization for date range grouping | Polish FR14 UI and assist with deliverable 2 preparation |
+| Victor | Continued FR15 savings goal form, started FR16 progress view | None | Finish FR15 and FR16, prepare Sprint 2 retrospective |
+| David  | Completed FR18 transaction filter, advancing FR11 dashboard | FR11 dashboard data aggregation takes more time than expected | Finish FR11 dashboard and finalize deliverable documentation |
+| Miguel | Completed FR20 financial statistics | None | Support FR11 dashboard UI and assist with deliverable 2 preparation |
 
 ---
