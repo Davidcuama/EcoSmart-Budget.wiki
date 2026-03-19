@@ -175,6 +175,10 @@ The system is subject to the following limitations:
 
 ### 1.1 Deployment Diagram
 
+![WhatsApp Image 2026-03-19 at 10 04 45 AM (1)](https://github.com/user-attachments/assets/db96edcf-e26d-4e4e-a806-5064554ff6bf)
+
+
+
 The deployment diagram below illustrates the physical distribution of EcoSmart Budget across hardware nodes and how they integrate. The system follows a three-tier client-server architecture deployed on a standard cloud infrastructure.
 
 > [Insert Deployment Diagram here - draw.io / GenMyModel / UML]
@@ -195,6 +199,9 @@ The deployment diagram below illustrates the physical distribution of EcoSmart B
 The component diagram shows the software modules of EcoSmart Budget and their dependency relationships. The architecture follows an MVC (Model-View-Controller) pattern with a clear separation between data, logic, and presentation layers.
 
 > [Insert Component Diagram here - draw.io / GenMyModel / UML]
+
+![WhatsApp Image 2026-03-19 at 10 04 45 AM](https://github.com/user-attachments/assets/d313da15-6edf-46df-a427-f8a06c5e1db8)
+
 
 #### Module Descriptions
 
@@ -218,6 +225,10 @@ The component diagram shows the software modules of EcoSmart Budget and their de
 The following relational database schema (RDS) captures all entities required by EcoSmart Budget. Primary keys are underlined; foreign key relationships enforce referential integrity as per constraint DR4 from the SRS.
 
 > [Insert Relational Database Model (RDS) here - draw.io / GenMyModel / ERD tool]
+
+![WhatsApp Image 2026-03-19 at 10 04 44 AM](https://github.com/user-attachments/assets/832638ff-4d25-477f-9772-e6b22a8eb02e)
+
+
 
 #### Entity Descriptions
 
