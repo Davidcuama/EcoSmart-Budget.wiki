@@ -175,7 +175,8 @@ The system is subject to the following limitations:
 
 ### 1.1 Deployment Diagram
 
-![WhatsApp Image 2026-03-19 at 10 04 45 AM (1)](https://github.com/user-attachments/assets/db96edcf-e26d-4e4e-a806-5064554ff6bf)
+
+<img width="618" height="801" alt="1_1_deployment" src="https://github.com/user-attachments/assets/77519b58-7ea2-4631-a89c-569619b4b84b" />
 
 
 
@@ -200,7 +201,8 @@ The component diagram shows the software modules of EcoSmart Budget and their de
 
 > [Insert Component Diagram here - draw.io / GenMyModel / UML]
 
-![WhatsApp Image 2026-03-19 at 10 04 45 AM](https://github.com/user-attachments/assets/d313da15-6edf-46df-a427-f8a06c5e1db8)
+<img width="1186" height="944" alt="1_2_components" src="https://github.com/user-attachments/assets/229340de-ea9b-4040-aa19-1015ac80707c" />
+
 
 
 #### Module Descriptions
@@ -226,7 +228,8 @@ The following relational database schema (RDS) captures all entities required by
 
 > [Insert Relational Database Model (RDS) here - draw.io / GenMyModel / ERD tool]
 
-![WhatsApp Image 2026-03-19 at 10 04 44 AM](https://github.com/user-attachments/assets/832638ff-4d25-477f-9772-e6b22a8eb02e)
+
+<img width="1412" height="1159" alt="1_3_erd" src="https://github.com/user-attachments/assets/9bff21de-dded-4569-ae88-3385736ad6b6" />
 
 
 
