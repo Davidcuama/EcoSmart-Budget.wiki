@@ -175,7 +175,8 @@ The system is subject to the following limitations:
 
 ### 1.1 Deployment Diagram
 
-<img width="269" height="150" alt="1_deployment_diagram" src="https://github.com/user-attachments/assets/54a24e7e-e437-45be-a402-d476e08a4ad6" />
+<img width="1400" height="780" alt="1_deployment_diagram" src="https://github.com/user-attachments/assets/51a7cabd-20f4-4748-b58c-0e35fcbe0258" />
+
 
 
 The deployment diagram illustrates the physical distribution of EcoSmart Budget across hardware nodes. The system follows a classic client-server web architecture and is designed to run on a Linux-based cloud instance.
@@ -195,7 +196,8 @@ The grey/purple package labeled *EcoSmart Django project* lists the two Django a
 
 ### 1.2 Component Diagram
 
-<img width="279" height="150" alt="2_component_diagram" src="https://github.com/user-attachments/assets/a1afd8f9-39f3-4d20-bcdb-ab58b2bd5bb9" />
+
+<img width="1400" height="754" alt="2_component_diagram" src="https://github.com/user-attachments/assets/f3ebac89-9740-4e93-a773-b29fa06d697c" />
 
 
 The component diagram represents the software modules of EcoSmart Budget and their dependency relationships. Because the project uses Django, there are exactly two components: the custom app `budget` and the built-in `accounts` (provided by `django.contrib.auth`). Every lollipop around a component is a *provided interface* — it corresponds to a URL route and a view function in the Django app.
@@ -231,8 +233,8 @@ Virtually every view in `budget` is decorated with `@login_required`, so the ent
 
 ### 1.3 Functional Requirements Mapping
 
+<img width="1400" height="775" alt="3_functional_requirements_diagram" src="https://github.com/user-attachments/assets/97aaa34f-986e-4760-a5f0-4a32ebdd66b3" />
 
-<img width="271" height="150" alt="3_functional_requirements_diagram" src="https://github.com/user-attachments/assets/851f6d4e-73db-490d-8c70-a8da5cbe04ee" />
 
 The following table maps each functional requirement currently in the product backlog to the component and function that implements it.
 
@@ -260,7 +262,8 @@ The following table maps each functional requirement currently in the product ba
 
 ### 1.4 Data Model
 
-<img width="1400" height="620" alt="4_data_model_diagram" src="https://github.com/user-attachments/assets/138f28f4-57c3-4559-94e6-459075f333e8" />
+<img width="1400" height="620" alt="4_data_model_diagram" src="https://github.com/user-attachments/assets/392ac492-a6c9-4641-a86d-80c43cfafb55" />
+
 
 
 The data model uses the **entities actually defined in `budget/models.py`** (Spanish names kept to match the code) plus Django's built-in `User` model and the new `SavingsGoal` entity planned for Sprint 2. The dashed purple boxes indicate which Django app owns each entity.
@@ -282,7 +285,8 @@ The primary business relationship is between `Categoria` and `Gasto`/`Presupuest
 
 ### 1.5 Implementation Diagram
 
-<img width="200" height="150" alt="5_implementation_diagram" src="https://github.com/user-attachments/assets/bafc701c-b602-469c-ac26-9f1c1744a701" />
+
+<img width="1400" height="1050" alt="5_implementation_diagram" src="https://github.com/user-attachments/assets/106a7e27-4275-417a-984c-c1f32ca715ff" />
 
 
 This diagram shows the mapping between the component model and the actual Django project structure on disk. The outer grey container is the Django *project* `ecosmart_budget_project`; inside it live the two Django *apps* `accounts` and `budget`, plus the `requirements.txt` file.
