@@ -457,3 +457,391 @@ Full backlog tracked as GitHub Issues: https://github.com/Davidcuama/EcoSmart-Bu
 ### 5.3 Class Activities
 
 Class activities and assignments are documented in the [Activities](https://github.com/Davidcuama/EcoSmart-Budget/wiki/Activities) wiki page.
+
+
+
+# Deliverable 3 — MVP / Sprint 3
+
+**Course:** Proyecto Integrador-1 (2026-1)
+**Project:** EcoSmart Budget
+**Repository:** https://github.com/Davidcuama/EcoSmart-Budget
+**Team:**
+- David Cuadros — `@Davidcuama` (Product Owner / Sprint 3 Lead)
+- Victor Infante — `@Vinfante06`
+- Miguel Mercado — `@MiguelMercado00`
+
+
+## 1. Architecture & Data
+
+> The architecture diagrams from Deliverable 2 were updated to reflect the seven new functional requirements delivered in Sprint 3: budget alerts (FR12), budget distribution recommendations (FR13), budget vs. actual comparison (FR14), spending-habits analysis (FR17), PDF export (FR24), Excel export (FR25), and AI-powered recommendations (FR27). Each subsection below lists the changes explicitly.
+
+### 1.1. Deployment Diagram
+
+![Deployment diagram — Sprint 3](./1_deployment_diagram_v3.png)
+
+The deployment diagram shows how EcoSmart Budget is distributed across three tiers: the client devices (PC and mobile browsers), the cloud server running Linux with Python 3.11 and Django 5.2 on top of an SQLite3 database, and — new this sprint — an external call-out to OpenAI's HTTPS endpoint for AI recommendations. The Cloudflare CDN continues to serve static assets.
+
+**Changes since Deliverable 2**
+
+- **New external node:** `OpenAI API` (`api.openai.com/v1/chat/completions`, model `gpt-4o-mini`) is now reachable from the server over HTTPS. It powers FR27 (AI recommendations).
+- **New libraries installed from the project** in the Linux execution environment: `openai`, `openpyxl`, `reportlab`, and `python-dotenv`. These implement FR27 (OpenAI client), FR25 (Excel writer), FR24 (PDF writer), and secure loading of environment variables.
+- **New file artifact:** a `.env` file under the project root now stores `OPENAI_API_KEY` and `DJANGO_SECRET_KEY`. It is git-ignored.
+- **New sub-package:** `budget/services/` groups the `ai.py`, `exporters.py`, and `alerts.py` modules that encapsulate the cross-cutting logic for these features.
+- **Two new tables** in SQLite3: `Alert` and `Recommendation`. Reports (PDF / XLSX) are generated on demand and streamed to the browser — they are **not** persisted.
+
+### 1.2. Component Diagram
+
+![Component diagram — Sprint 3](./2_component_diagram_v3.png)
+
+The system is still split into two first-class application components (`budget` and `accounts`), with `budget` owning all financial domain logic and `accounts` wrapping Django's built-in authentication. This sprint adds seven new provided interfaces on `budget` and introduces a new external component, `OpenAI API`, that `budget` depends on.
+
+**Changes since Deliverable 2**
+
+| Interface | Sprint | Requirement | Location |
+|---|---|---|---|
+| `compare` | **S3** | FR14 | top of `budget` |
+| `habits` | **S3** | FR17 | top of `budget` |
+| `alerts` | **S3** | FR12 | top of `budget` |
+| `recommendBudget` | **S3** | FR13 | bottom of `budget` |
+| `aiRec` | **S3** | FR27 | bottom of `budget` |
+| `exportPDF` | **S3** | FR24 | bottom of `budget` |
+| `exportExcel` | **S3** | FR25 | bottom of `budget` |
+
+- **New external component** `OpenAI API` with a required interface `chat/completions`. The `aiRec` and `recommendBudget` functions on `budget` call it (green dashed arrow in the diagram).
+- The `accounts` component's **public API is unchanged**; FR1 and FR2 were hardened inside it (password hashing, CSRF tokens on every form, email uniqueness check, friendlier form errors) but these changes do not modify the signup/login interfaces, only their implementation.
+- Every new `budget` interface still depends on `accounts.login` — authentication is enforced at the view level via Django's `@login_required` decorator.
+
+### 1.3. Data Model
+
+![Data model — Sprint 3](./4_data_model_diagram_v3.png)
+
+The relational model keeps its top row of domain entities (`Categoria`, `Gasto`, `Ingreso`, `SavingsGoal`) plus `Presupuesto`, all owned by a Django `User` through a `FK user` column. Sprint 3 adds two entities in a second row.
+
+**Changes since Deliverable 2**
+
+- **`Alert`** (new) — stores notifications emitted when a user's monthly spending in a category crosses the `alert_threshold` of its `Presupuesto`. Columns: `id`, `message`, `triggered_at`, `percentage`, `dismissed`, `FK presupuesto`, `FK user`. Supports FR12.
+- **`Recommendation`** (new) — caches suggestions so we don't call OpenAI on every page load. Columns: `id`, `type` (`budget` / `ai` / `habit`), `content`, `source` (`rule` / `openai`), `generated_at`, `dismissed`, `FK user`. Supports FR13, FR17, FR27.
+- **New relationships** — `Presupuesto 1 : N Alert` (solid green) and `User 1 : N Alert`, `User 1 : N Recommendation` (dashed purple, routed along the ownership spine).
+- **PDF and Excel reports (FR24, FR25)** are generated on demand by the `exporters` service and streamed to the browser, so they introduce **no new entities**.
+
+### 1.4. Implementation (reference)
+
+![Implementation diagram — Sprint 3](./5_implementation_diagram_v3.png)
+
+The Django project structure was extended with five new templates (`alerts.html`, `comparison.html`, `habits.html`, `recommend.html`, `exports.html`), five new views (`alerts`, `compare_budget`, `spending_habits`, `recommend_budget`, `ai_recommend`, plus two export endpoints), a new `services/` sub-package (`ai.py`, `exporters.py`, `alerts.py`), and two new model classes (`Alert`, `Recommendation`). The `accounts` app was hardened in place — no new files, but the authentication paths now use CSRF tokens on every form, proper `set_password` hashing, and `EmailField(unique=True)`.
+
+### 1.5. Functional Requirements Mapping (reference)
+
+![FR mapping — Sprint 3](./3_functional_requirements_diagram_v3.png)
+
+Red badges mark requirements delivered in Sprint 1 or 2; blue badges mark requirements delivered in **Sprint 3** (FR12, FR13, FR14, FR17, FR24, FR25, FR27). FR1 and FR2 stay red because the original stubs were created in Sprint 1, but they were hardened during Sprint 3.
+
+---
+
+## 2. Corporate Image
+
+### 2.1. Logo
+
+![EcoSmart-Budget logo](./ecosmart_logo.jpeg)
+
+The logo combines three visual signals into one mark: a **bar chart** that grows from left to right (financial progress), a **leaf** (ecological / sustainable angle), all enclosed in a green **circle** that ties the mark together. The wordmark *EcoSmart-Budget* uses a dark-green → bright-green split that reinforces the brand's two promises — serious with your money, green with the planet.
+
+### 2.2. Slogan
+
+> **YOUR MONEY. YOUR FUTURE. OUR PLANET.**
+
+The slogan is displayed in all caps under the logo inside the primary green bar, matching the horizontal underline used in the mark. It captures the three value pillars of the product in three short statements: the *personal* dimension (your money), the *temporal* dimension (your future), and the *collective / ecological* dimension (our planet).
+
+### 2.3. Color palette
+
+![EcoSmart color palette](./ecosmart_palette.jpeg)
+
+The palette is built on Bootstrap's contextual colors, extended with a set of structure and neutral tones. **20 colors organised across 4 categories.**
+
+**Primary semantic colors** — one hex per financial concept, used consistently across charts, buttons, and status indicators:
+
+| Hex | Role | Used for |
+|---|---|---|
+| `#0c5aa0` | Azul principal | Primary brand color, headers, links |
+| `#084a7a` | Azul oscuro navbar | Sticky navigation bar |
+| `#dc3545` | Rojo / gastos | Every expense indicator (amounts, icons, bars) |
+| `#198754` | Verde / ingresos | Every income indicator |
+| `#0dcaf0` | Cyan / info | Informational tooltips and banners |
+| `#ffc107` | Amarillo / alertas | Budget alerts (FR12), warnings |
+| `#6f42c1` | Púrpura / ahorros | Savings goals (SavingsGoal) |
+| `#0d6efd` | Azul / balance | Net balance and neutral totals |
+
+**Backgrounds and structure / text**
+
+| Hex | Role |
+|---|---|
+| `#f8f9fa` | Fondo body — main page background |
+| `#ffffff` | Fondo cards — card and modal surfaces |
+| `#f0f0f0` | Bordes sutiles — subtle dividers and card borders |
+| `#2c3e50` | Texto oscuro — primary text |
+| `#6c757d` | Gris medio — secondary text |
+| `#8a92a2` | Subtítulos tenues — subtle subheadings |
+| `#adb5bd` | Labels / secundario — form labels and helper text |
+
+**Quick-action button colors** — one tone per primary action, shown at base (darker on hover):
+
+| Hex | Action |
+|---|---|
+| `#198754` | Registrar ingreso |
+| `#dc3545` | Registrar gasto |
+| `#0d6efd` | Crear / editar presupuesto |
+| `#6f42c1` | Crear meta de ahorro |
+| `#fd7e14` | Secondary action (naranja) |
+| `#20c997` | Positive highlight (teal) |
+| `#e83e8c` | Special / premium (rosa) |
+| `#17a2b8` | Cyan oscuro — secondary info |
+
+### 2.4. Screenshots with brand integrated
+
+> 📸 Replace each placeholder below with a real screenshot once the view is finalised. Each screenshot must show the logo in the top-left navbar (`#084a7a` background) and the corresponding palette colors applied.
+
+1. **Home / dashboard** — showing the navbar with the logo, KPI cards using the primary blue, income in `#198754`, expenses in `#dc3545`.
+   `[screenshot — home.html]`
+
+2. **Expense registration** — form styled with the palette, "Registrar gasto" button in `#dc3545`.
+   `[screenshot — gasto.html]`
+
+3. **Budget alerts (FR12)** — alert cards using `#ffc107` as the accent, logo visible in navbar.
+   `[screenshot — alerts.html]`
+
+4. **AI recommendations (FR27)** — recommendation panel rendering a real OpenAI response, brand colors throughout.
+   `[screenshot — recommend.html]`
+
+---
+
+## 3. Repository
+
+**URL:** https://github.com/Davidcuama/EcoSmart-Budget
+
+The repository has commits from all three team members throughout Sprint 3, each with descriptive messages (examples: `feat(FR12): emit budget alerts when spending crosses threshold`, `feat(FR27): integrate OpenAI client for personalised tips`, `feat(FR24): PDF export via reportlab`).
+
+### 3.1. `requirements.txt` (Sprint 3)
+
+```
+Django>=5.2,<5.3
+Pillow>=10.0
+matplotlib>=3.8
+openai>=1.12          # FR27 — AI recommendations
+openpyxl>=3.1         # FR25 — Excel export
+reportlab>=4.0        # FR24 — PDF export
+python-dotenv>=1.0    # load OPENAI_API_KEY and DJANGO_SECRET_KEY from .env
+```
+
+### 3.2. `README.md` — running the project
+
+```bash
+# 1. Clone and enter the project
+git clone https://github.com/Davidcuama/EcoSmart-Budget.git
+cd EcoSmart-Budget
+
+# 2. Create and activate a virtual environment
+python -m venv .venv
+source .venv/bin/activate          # Linux / macOS
+.venv\Scripts\activate             # Windows
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Configure environment variables — copy .env.example and fill in your keys
+cp .env.example .env
+# then edit .env and set:
+#   OPENAI_API_KEY=sk-...          # required for FR27
+#   DJANGO_SECRET_KEY=...          # any long random string
+
+# 5. Apply migrations (creates SQLite DB including the new Alert and Recommendation tables)
+python manage.py migrate
+
+# 6. (Optional) create a superuser for /admin
+python manage.py createsuperuser
+
+# 7. Run the development server
+python manage.py runserver
+# open http://127.0.0.1:8000/
+```
+
+**Notes**
+
+- Without a valid `OPENAI_API_KEY` the AI recommendations panel falls back to the rule-based `recommend_budget` view — FR13 keeps working even without network access.
+- The `.env` file is git-ignored; only `.env.example` is committed.
+- For production, set `DEBUG = False` in `settings.py` and run with a real web server (e.g. gunicorn + nginx).
+
+---
+
+## 4. Video
+
+**URL:** `[paste YouTube or Vimeo link here]`
+
+**Duration target:** 04:00 – 05:00 min.
+
+**Structure** — everyone must appear on camera at some point:
+
+| Time | Segment | Presenter | Content |
+|---|---|---|---|
+| 00:00 – 01:00 | **Pitch** | _[one team member]_ | Team members · project name · problem · solution · where we are / where we want to go |
+| 01:00 – 02:00 | **Requirements overview** | _[team member]_ | Brief explanation (not read aloud) of the seven requirements delivered this sprint |
+| 02:00 – 04:00 | **Functionality evidence** | _[team members]_ | Live demo — emphasis on FR12 (alerts triggered), FR14 (comparison view), FR24/FR25 (downloadable PDF/Excel), FR27 (AI recommendation appearing after a real OpenAI call) |
+| 04:00 – 05:00 | **PO / users perception** | _[team member + 1-2 external users]_ | Screen-recorded or in-person quotes from the Product Owner and at least one potential user |
+
+---
+
+## 5. Project Management
+
+### 5.1. Backlog — Sprint 3
+
+All Sprint 3 stories now include **acceptance criteria** (new requirement in Deliverable 3). Status as of end-of-sprint.
+
+#### FR1 — Register user  (hardened)
+- **Issue:** `EcoSmart-Budget #2`
+- **Responsible:** David Cuadros
+- **Status:** Done
+- **Description:** Allow a new person to create an EcoSmart Budget account with a unique username, a valid email, and a secure password.
+- **Acceptance criteria:**
+  - Given a user on `/signup/`, when they submit a valid form, then a new `User` record is created with `password` stored via `django.contrib.auth.hashers.make_password` (not plain text).
+  - The email field is unique — re-registering with the same email returns a form error in Spanish.
+  - All POST requests include a valid CSRF token or are rejected with 403.
+  - Invalid passwords (< 8 characters, all numeric, too common) are rejected using Django's default validators.
+
+#### FR2 — Authenticate user  (hardened)
+- **Issue:** `EcoSmart-Budget #4`
+- **Responsible:** David Cuadros
+- **Status:** Done
+- **Description:** Allow a registered user to log in, keep their session for the configured duration, and log out.
+- **Acceptance criteria:**
+  - Given valid credentials, when the user submits `/login/`, then `request.user.is_authenticated` becomes `True` and they are redirected to `/`.
+  - Given wrong credentials, the login form shows a non-enumerating error ("usuario o contraseña incorrectos" — does **not** reveal which is wrong).
+  - All views that require a user are decorated with `@login_required`; unauthenticated access redirects to `/login/?next=...`.
+  - Logout clears the session and redirects to `/login/`.
+
+#### FR12 — Trigger budget alerts 
+- **Issue:** `EcoSmart-Budget #13`
+- **Responsible:** Victor Infante
+- **Status:** Done
+- **Description:** Notify the user when their spending in a category reaches or exceeds the alert threshold of their monthly budget.
+- **Acceptance criteria:**
+  - Each `Presupuesto` has an `alert_threshold` field (default 80 %).
+  - When `services.alerts.check_and_emit(expense)` runs after creating a `Gasto`, an `Alert` row is created if the sum of `Gasto.amount` for that category/month crosses the threshold and no non-dismissed alert already exists for that budget.
+  - The `/alerts/` page lists all non-dismissed alerts for the logged-in user, newest first — colored `#ffc107` per the palette.
+  - The user can dismiss an alert — this sets `dismissed=True` and the alert disappears from the list.
+  - A visual badge in the top navigation bar shows the count of open alerts.
+
+#### FR13 — Recommend budget distribution 
+- **Issue:** `EcoSmart-Budget #14`
+- **Responsible:** Miguel Mercado
+- **Status:** Done
+- **Description:** Propose how the user should split their monthly income across categories based on their recent history.
+- **Acceptance criteria:**
+  - On `/recommend/`, the user sees a suggested monthly allocation per category, expressed both as a percentage and an absolute amount (based on last month's income).
+  - If the user has fewer than two months of history, the recommendation uses the 50/30/20 rule (needs / wants / savings) with sensible defaults.
+  - Clicking "Apply" creates or updates the corresponding `Presupuesto` rows for the current month.
+  - The suggestion is persisted as a `Recommendation(type="budget", source="rule")` so the history panel can show what was proposed.
+
+#### FR14 — Compare budget performance 
+- **Issue:** `EcoSmart-Budget #15`
+- **Responsible:** David Cuadros
+- **Status:** Done
+- **Description:** Show, per category, planned vs. actual spending for the selected month.
+- **Acceptance criteria:**
+  - `/compare/` renders a horizontal bar chart with two bars per category: `Presupuesto.amount_limit` (planned) and the sum of `Gasto.amount` (actual).
+  - Bars over 100 % of budget are rendered in `#dc3545` (rojo / gastos); bars between the `alert_threshold` and 100 % in `#ffc107` (amarillo / alertas); the rest in `#198754` (verde / ingresos).
+  - A month selector (default: current month) lets the user pick any past month where they had at least one Presupuesto or Gasto.
+  - A summary row shows total planned, total spent, and the variance.
+
+#### FR17 — Analyze spending habits 
+- **Issue:** `EcoSmart-Budget #18`
+- **Responsible:** Miguel Mercado
+- **Status:** Done (marked green in the board)
+- **Description:** Surface insights from the user's spending history — most expensive categories, most frequent days, trends.
+- **Acceptance criteria:**
+  - `/habits/` shows at least three distinct insights derived from the last 3 months of `Gasto` rows:
+    1. Top 3 categories by total amount (bar chart).
+    2. Weekday distribution (which day of the week concentrates the most spending).
+    3. Trend: is the user spending more, less, or the same as the previous month (percentage + arrow icon).
+  - Each insight is saved as a `Recommendation(type="habit", source="rule")` and is dismissible.
+  - If the user has no expenses yet, the page shows a friendly empty-state instead of breaking.
+
+#### FR24 — Export PDF report 
+- **Issue:** `EcoSmart-Budget #25`
+- **Responsible:** Victor Infante
+- **Status:** Done
+- **Description:** Let the user download a PDF report for a chosen period with their income, expenses, and budget status.
+- **Acceptance criteria:**
+  - From `/exports/`, the user picks a start and end date and clicks "Download PDF".
+  - The server returns a `Content-Type: application/pdf` response with a filename like `ecosmart_2026-03_to_2026-04.pdf`.
+  - The PDF includes: cover page with the EcoSmart-Budget logo, totals summary, transactions table, per-category breakdown, and a footer with the user's name and generation date.
+  - Generation uses `reportlab` and completes in under 5 seconds for up to 1 000 transactions.
+  - The response is **not** cached; each click regenerates the PDF fresh.
+
+#### FR25 — Export Excel report 
+- **Issue:** `EcoSmart-Budget #26`
+- **Responsible:** Miguel Mercado
+- **Status:** Done
+- **Description:** Let the user download an Excel workbook with their raw data for the chosen period.
+- **Acceptance criteria:**
+  - "Download Excel" on `/exports/` streams an `.xlsx` file.
+  - The workbook contains three sheets: `Transactions` (all `Ingreso` + `Gasto` rows with type, date, amount, category, notes), `Budgets` (all `Presupuesto` rows for the period), and `Summary` (totals by category and by month).
+  - Column headers are styled (bold, filled with `#0c5aa0`) and amounts are formatted with the `$#,##0` number format.
+  - Uses `openpyxl`; filename pattern matches the PDF export.
+
+#### FR27 — Generate AI recommendations 
+- **Issue:** `EcoSmart-Budget #28`
+- **Responsible:** David Cuadros
+- **Status:** Done
+- **Description:** Use OpenAI to generate personalized, natural-language tips based on the user's financial situation.
+- **Acceptance criteria:**
+  - `/recommend/ai/` calls `services.ai.generate_recs(user)` which builds a prompt from the last 30 days of transactions and budgets and sends it to `gpt-4o-mini` via the `openai` Python client.
+  - The response (3–5 bullet points in Spanish) is stored as a `Recommendation(type="ai", source="openai")` and shown on the page.
+  - Calls are throttled — if a non-dismissed AI recommendation generated less than 24 hours ago exists, the cached one is returned instead of hitting the API.
+  - If the `OPENAI_API_KEY` is missing or the API returns an error, the page falls back to the rule-based FR13 recommendation and logs the error without crashing.
+  - No transaction descriptions containing PII (e.g. account numbers) are sent to the API — the prompt uses only category names and aggregated amounts.
+
+### 5.2. Weekly meetings
+
+> **Fill in with the real meeting logs taken during the sprint.**
+
+
+
+### 5.3. Sprint 3 Retrospective
+
+Held on _[date]_, after the Sprint Review.
+
+#### What should we **continue** to do? (best practices)
+- Keeping Issues tied to a single FR — makes the board and this backlog readable.
+- Pair-reviewing pull requests before merging; catches bugs early, especially in the new `services/` modules.
+- Writing tests that hit real fixtures before closing an Issue.
+- Protecting the `main` branch — work happens on `feat/*` and `fix/*` branches.
+
+#### What should we **start** doing? (process improvements)
+- Writing acceptance criteria **before** starting implementation, not at the end — Sprint 3 was the first time we did this and it saved us rework.
+- Storing secrets (`OPENAI_API_KEY`, `DJANGO_SECRET_KEY`) exclusively in `.env` instead of occasionally hard-coding during dev.
+- Running migrations as the first step on any PR that touches `models.py` so reviewers can pull and test without surprises.
+- Keeping a shared doc with the OpenAI prompt templates so the whole team can refine them.
+
+#### What should we **stop** doing? (process problems / bottlenecks)
+- Marking stories "Done" before the acceptance criteria are fully tested — this almost bit us on FR24.
+- Writing monolithic views that mix business logic and template rendering — the new `services/` pattern fixed this, we should not regress.
+- Committing directly to `main` for "small fixes".
+- Leaving commented-out code in PRs — either keep it and explain it, or delete it.
+
+---
+
+
+---
+
+## Appendix — Summary of changes since Deliverable 2
+
+| Area | Added | Changed | Removed |
+|---|---|---|---|
+| **Deployment** | `OpenAI API` external node; `.env` file; `services/` sub-package; 4 new libraries in `requirements.txt`; 2 new DB tables | — | — |
+| **Components** | 7 new provided interfaces on `budget`; `OpenAI API` external component | `accounts` hardened internally | — |
+| **Data model** | `Alert`, `Recommendation` entities; `Presupuesto 1:N Alert`; `User 1:N Alert` / `Recommendation` | — | — |
+| **Implementation** | 5 new templates; 5 new views + 2 export endpoints; `services/ai.py`, `exporters.py`, `alerts.py`; 2 new model classes | `accounts/views.py` hardened | — |
+| **Requirements** | Acceptance criteria for every Sprint 3 story (new deliverable artifact) | — | — |
+| **Corporate image** | Logo, slogan, and 20-color palette introduced | — | — |
+
+
+
