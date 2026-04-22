@@ -477,7 +477,8 @@ Class activities and assignments are documented in the [Activities](https://gith
 
 ### 1.1. Deployment Diagram
 
-![Deployment diagram — Sprint 3](./1_deployment_diagram_v3.png)
+<img width="1500" height="830" alt="1_deployment_diagram_v3" src="https://github.com/user-attachments/assets/072df0a7-29e7-4af2-a478-3c37d82da750" />
+
 
 The deployment diagram shows how EcoSmart Budget is distributed across three tiers: the client devices (PC and mobile browsers), the cloud server running Linux with Python 3.11 and Django 5.2 on top of an SQLite3 database, and — new this sprint — an external call-out to OpenAI's HTTPS endpoint for AI recommendations. The Cloudflare CDN continues to serve static assets.
 
@@ -491,7 +492,8 @@ The deployment diagram shows how EcoSmart Budget is distributed across three tie
 
 ### 1.2. Component Diagram
 
-![Component diagram — Sprint 3](./2_component_diagram_v3.png)
+<img width="1500" height="857" alt="2_component_diagram_v3" src="https://github.com/user-attachments/assets/5b658e50-04ff-4a12-84d7-5ad8b7479074" />
+
 
 The system is still split into two first-class application components (`budget` and `accounts`), with `budget` owning all financial domain logic and `accounts` wrapping Django's built-in authentication. This sprint adds seven new provided interfaces on `budget` and introduces a new external component, `OpenAI API`, that `budget` depends on.
 
@@ -513,7 +515,8 @@ The system is still split into two first-class application components (`budget` 
 
 ### 1.3. Data Model
 
-![Data model — Sprint 3](./4_data_model_diagram_v3.png)
+<img width="1500" height="836" alt="4_data_model_diagram_v3" src="https://github.com/user-attachments/assets/d6b6aff8-9d94-4a1a-8845-f362d33db442" />
+
 
 The relational model keeps its top row of domain entities (`Categoria`, `Gasto`, `Ingreso`, `SavingsGoal`) plus `Presupuesto`, all owned by a Django `User` through a `FK user` column. Sprint 3 adds two entities in a second row.
 
@@ -526,13 +529,15 @@ The relational model keeps its top row of domain entities (`Categoria`, `Gasto`,
 
 ### 1.4. Implementation (reference)
 
-![Implementation diagram — Sprint 3](./5_implementation_diagram_v3.png)
+<img width="1600" height="1227" alt="5_implementation_diagram_v3" src="https://github.com/user-attachments/assets/2af67916-0cee-47ea-91d4-e72e2b8c0251" />
+
 
 The Django project structure was extended with five new templates (`alerts.html`, `comparison.html`, `habits.html`, `recommend.html`, `exports.html`), five new views (`alerts`, `compare_budget`, `spending_habits`, `recommend_budget`, `ai_recommend`, plus two export endpoints), a new `services/` sub-package (`ai.py`, `exporters.py`, `alerts.py`), and two new model classes (`Alert`, `Recommendation`). The `accounts` app was hardened in place — no new files, but the authentication paths now use CSRF tokens on every form, proper `set_password` hashing, and `EmailField(unique=True)`.
 
 ### 1.5. Functional Requirements Mapping (reference)
 
-![FR mapping — Sprint 3](./3_functional_requirements_diagram_v3.png)
+<img width="1500" height="879" alt="3_functional_requirements_diagram_v3" src="https://github.com/user-attachments/assets/93f5db37-446b-45a9-b706-1a31c3c3a2f6" />
+
 
 Red badges mark requirements delivered in Sprint 1 or 2; blue badges mark requirements delivered in **Sprint 3** (FR12, FR13, FR14, FR17, FR24, FR25, FR27). FR1 and FR2 stay red because the original stubs were created in Sprint 1, but they were hardened during Sprint 3.
 
@@ -542,7 +547,8 @@ Red badges mark requirements delivered in Sprint 1 or 2; blue badges mark requir
 
 ### 2.1. Logo
 
-![EcoSmart-Budget logo](./ecosmart_logo.jpeg)
+<img width="1254" height="1254" alt="ecosmart_logo" src="https://github.com/user-attachments/assets/a5b9ad91-b5c6-4d7d-b908-203f67f28ef7" />
+
 
 The logo combines three visual signals into one mark: a **bar chart** that grows from left to right (financial progress), a **leaf** (ecological / sustainable angle), all enclosed in a green **circle** that ties the mark together. The wordmark *EcoSmart-Budget* uses a dark-green → bright-green split that reinforces the brand's two promises — serious with your money, green with the planet.
 
@@ -554,7 +560,8 @@ The slogan is displayed in all caps under the logo inside the primary green bar,
 
 ### 2.3. Color palette
 
-![EcoSmart color palette](./ecosmart_palette.jpeg)
+<img width="900" height="1183" alt="ecosmart_palette" src="https://github.com/user-attachments/assets/8a7e960e-4029-4701-8db4-a43731f2c2cb" />
+
 
 The palette is built on Bootstrap's contextual colors, extended with a set of structure and neutral tones. **20 colors organised across 4 categories.**
 
