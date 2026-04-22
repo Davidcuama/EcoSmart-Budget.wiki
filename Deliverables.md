@@ -806,10 +806,6 @@ All Sprint 3 stories now include **acceptance criteria** (new requirement in Del
   - If the `OPENAI_API_KEY` is missing or the API returns an error, the page falls back to the rule-based FR13 recommendation and logs the error without crashing.
   - No transaction descriptions containing PII (e.g. account numbers) are sent to the API — the prompt uses only category names and aggregated amounts.
 
-### 5.2. Weekly meetings
-
-> **Fill in with the real meeting logs taken during the sprint.**
-
 
 
 ### 5.3. Sprint 3 Retrospective
