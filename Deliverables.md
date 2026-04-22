@@ -605,7 +605,7 @@ The palette is built on Bootstrap's contextual colors, extended with a set of st
 
 ### 2.4. Screenshots with brand integrated
 
-> 📸 Replace each placeholder below with a real screenshot once the view is finalised. Each screenshot must show the logo in the top-left navbar (`#084a7a` background) and the corresponding palette colors applied.
+>  Replace each placeholder below with a real screenshot once the view is finalised. Each screenshot must show the logo in the top-left navbar (`#084a7a` background) and the corresponding palette colors applied.
 
 1. **Home / dashboard** — showing the navbar with the logo, KPI cards using the primary blue, income in `#198754`, expenses in `#dc3545`.
    `[screenshot — home.html]`
