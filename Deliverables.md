@@ -808,30 +808,6 @@ All Sprint 3 stories now include **acceptance criteria** (new requirement in Del
 
 
 
-### 5.3. Sprint 3 Retrospective
-
-Held on _[date]_, after the Sprint Review.
-
-#### What should we **continue** to do? (best practices)
-- Keeping Issues tied to a single FR — makes the board and this backlog readable.
-- Pair-reviewing pull requests before merging; catches bugs early, especially in the new `services/` modules.
-- Writing tests that hit real fixtures before closing an Issue.
-- Protecting the `main` branch — work happens on `feat/*` and `fix/*` branches.
-
-#### What should we **start** doing? (process improvements)
-- Writing acceptance criteria **before** starting implementation, not at the end — Sprint 3 was the first time we did this and it saved us rework.
-- Storing secrets (`OPENAI_API_KEY`, `DJANGO_SECRET_KEY`) exclusively in `.env` instead of occasionally hard-coding during dev.
-- Running migrations as the first step on any PR that touches `models.py` so reviewers can pull and test without surprises.
-- Keeping a shared doc with the OpenAI prompt templates so the whole team can refine them.
-
-#### What should we **stop** doing? (process problems / bottlenecks)
-- Marking stories "Done" before the acceptance criteria are fully tested — this almost bit us on FR24.
-- Writing monolithic views that mix business logic and template rendering — the new `services/` pattern fixed this, we should not regress.
-- Committing directly to `main` for "small fixes".
-- Leaving commented-out code in PRs — either keep it and explain it, or delete it.
-
----
-
 
 ---
 
