@@ -75,3 +75,40 @@
 | Miguel | Completed FR20 financial statistics | None | Support FR11 dashboard UI and assist with deliverable 2 preparation |
 
 ---
+# Weekly 9 – 19 Mar 2026
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|----------------------------|------------------------|----------------------|
+| Victor | Completed FR15 savings goal model and form, completed FR16 progress tracking view | Minor UI alignment issues in FR16 progress bar | Final testing of FR15 and FR16, support Sprint 2 retrospective documentation |
+| David  | Completed FR11 financial dashboard with summary cards and Chart.js integration | Chart rendering on mobile needed adjustments | Final polish on FR11 dashboard, begin Sprint 2 deliverable report |
+| Miguel | Supported FR11 data aggregation logic, reviewed FR20 statistics output | None | Assist with deliverable 2 documentation and test all Sprint 2 features end-to-end |
+
+---
+
+# Weekly 10 – 26 Mar 2026
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|----------------------------|------------------------|----------------------|
+| Victor | Sprint 2 retrospective completed, finalized FR15 and FR16 testing | None | Start Sprint 3 planning, identify 'should' and 'could' requirements to prioritize |
+| David  | Submitted deliverable 2, Sprint 2 fully closed | None | Lead Sprint 3 backlog definition and task distribution |
+| Miguel | Completed end-to-end testing of Sprint 2 features, contributed to deliverable 2 | None | Sprint 3 planning and define assigned functionalities for the next sprint |
+
+---
+
+# Weekly 11 – 2 Apr 2026
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|----------------------------|------------------------|----------------------|
+| Victor | Defined Sprint 3 tasks, started FR21 budget alert notifications logic | Understanding how to trigger alerts based on spending thresholds | Continue FR21 alert system and integrate with existing budget model |
+| David  | Defined Sprint 3 backlog, started FR22 CSV export of transaction history | Django file response handling for CSV generation | Finish FR22 export feature and start FR23 user profile and password management |
+| Miguel | Defined Sprint 3 tasks, started FR24 monthly financial summary report view | Aggregating data across different months requires query optimization | Continue FR24 monthly report and coordinate with David on shared data logic |
+
+---
+
+# Weekly 12 – 9 Apr 2026
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|----------------------------|------------------------|----------------------|
+| Victor | Completed FR21 budget alert system with threshold-based notifications | None | Final testing of FR21, review UI feedback and support Sprint 3 documentation |
+| David  | Completed FR22 CSV export and FR23 profile/password management | None | Final polish on FR22 and FR23, begin preparing deliverable 3 report |
+| Miguel | Completed FR24 monthly financial summary with charts | Query performance improved after indexing | End-to-end testing of all Sprint 3 features and contribute to deliverable 3 |
